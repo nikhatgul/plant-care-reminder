@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Plant Care Reminder Application
+    </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div class="auth-section">
+
+    <h2>Plant Care Account 🌱</h2>
+
+    <input
+        type="email"
+        id="authEmail"
+        placeholder="Enter your email"
+    >
+
+    <input
+        type="password"
+        id="authPassword"
+        placeholder="Enter your password"
+    >
+
+    <button onclick="signUp()">Sign Up</button>
+
+    <button onclick="logIn()">Log In</button>
+
+    <button onclick="logOut()">Log Out</button>
+
+    <p id="authStatus">Please log in to sync your plants.</p>
+
+</div>
+  <nav>
+    <div class="logo">🌱 Plant Care</div>
+
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#plantList">My Plants</a>
+        <a href="#dashboard" onclick="showDashboard(); return false;">Reminders</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+    <div class="welcome" id="home">
+
+        <h1>Welcome to Plant Care 🌱</h1>
+
+        <p>Keep your plants happy and healthy.</p>
+
+        <p>Never forget to water, fertilize, or care for your plants again.</p>
+
+        <button onclick="showDashboard()">Get Started</button>
+
+    </div>
+<!-- Plant Dashboard -->
+
+<div class="dashboard">
+
+    <h2>My Plant Dashboard 🌿</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🪴 Total Plants</h3>
+            <p id="totalPlants">0</p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Water Today</h3>
+            <p id="waterToday">0</p>
+        </div>
+
+        <div class="card">
+            <h3>🧪 Fertilizer Due</h3>
+            <p id="fertilizerDue">0</p>
+        </div>
+
+        <div class="card">
+            <h3>🌸 Flower Care</h3>
+            <p id="flowerCare">0</p>
+        </div>
+
+        <div class="card">
+            <h3>🔔 Today's Tasks</h3>
+            <p id="todaysTasks">0</p>
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+    <!-- Plant Health Overview -->
+    <div class="health-overview">
+
+        <h2>🌿 Plant Health Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🌱 Healthy Plants</h3>
+                <p id="healthyPlants">0</p>
+            </div>
+
+            <div class="card">
+                <h3>⚠️ Need Attention</h3>
+                <p id="needAttention">0</p>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Overdue</h3>
+                <p id="overduePlants">0</p>
+            </div>
+
+            <div class="card">
+                <h3>🌸 Flowering Plants</h3>
+                <p id="floweringPlants">0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Recent Plant Activity -->
+<div class="activity-section">
+
+    <h2>🌱 Recent Plant Activity</h2>
+
+    <div id="activityList">
+
+        <p>No plant activities yet 🌿</p>
+
+    </div>
+
+</div>
+<!-- Plant Reminders -->
+<div class="reminders" id="reminders">
+    <h2>Today's Plant Reminders 🔔</h2>
+     <button onclick="enableNotifications()">
+        🔔 Enable Notifications
+    </button>
+    <div id="reminderList">
+        <p>No reminders yet 🌱</p>
+    </div>
+</div>
+<!-- Today's Plant Care Section -->
+
+<div class="tasks">
+
+    <h2>Today's Plant Care 🌼</h2>
+
+    <div class="task-list">
+
+        <div class="task">
+            <h3>💧 Watering</h3>
+            <p>Check which plants need water today.</p>
+        </div>
+
+        <div class="task">
+            <h3>🧪 Fertilizing</h3>
+            <p>Check which plants need fertilizer today.</p>
+        </div>
+
+        <div class="task">
+            <h3>🌸 Flower Care</h3>
+            <p>Check flower plants every morning and remove faded flowers.</p>
+        </div>
+
+        <div class="task">
+            <h3>🍃 Pruning</h3>
+            <p>Check for dry or damaged leaves and branches.</p>
+        </div>
+
+        <div class="task">
+            <h3>☀️ Sunlight Check</h3>
+            <p>Make sure plants are receiving suitable sunlight.</p>
+        </div>
+
+    </div>
+</div>
+<!-- My Plants Section -->
+
+<div class="my-plants">
+
+    <h2>My Plants 🪴</h2>
+
+    <input
+        type="text"
+        id="plantSearch"
+        placeholder="🔍 Search your plants..."
+        onkeyup="searchPlants()"
+    >
+
+    <div id="plantList">
+    </div>
+
+    <p>Manage all your plants in one place.</p>
+
+    <button onclick="showAddPlant()">Add New Plant +</button>
+    <button onclick="backupPlants()">📥 Backup Plants</button>
+
+<button onclick="document.getElementById('restoreFile').click()">
+    📤 Restore Plants
+</button>
+
+<input
+    type="file"
+    id="restoreFile"
+    accept=".json"
+    style="display:none"
+    onchange="restorePlants(event)"
+>
+
+</div>
+<!-- Add Plant Form -->
+
+<div class="plant-form" id="addPlant">
+
+    <h2>Add a New Plant 🌱</h2>
+
+    <label>Plant Name:</label>
+    <input type="text" id="plantName" placeholder="Enter plant name">
+
+    <label>Plant Type:</label>
+    <input type="text" id="plantType" placeholder="Indoor or Outdoor">
+
+    <label>Date Added:</label>
+    <input type="date" id="plantDate">
+
+    <label>Water Every (Days):</label>
+    <input type="number" id="waterFrequency" placeholder="Example: 3">
+
+    <label>Fertilizer Every (Days):</label>
+    <input type="number" id="fertilizerFrequency" placeholder="Example: 15">
+
+    <label>Is this a flowering plant?</label>
+    <select id="floweringPlant">
+        <option value="">Select</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+    </select>
+<div id="flowerTimeSection" style="display: none;">
+    <label>Flower Checking Time:</label>
+    <input type="time" id="flowerTime">
+</div>
+    <button type="button" onclick="savePlant()">Save Plant</button>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    // Supabase Cloud Connection
+
+const SUPABASE_URL = "https://nekrtyewxtkycvmketee.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EMGvbgINqWIpZKRoChGlCQ_eZV3ApCk";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+// Restore login session when website opens
+async function checkLoginSession() {
+
+    const { data: { session } } =
+        await supabaseClient.auth.getSession();
+
+    if (session) {
+
+        document.getElementById("authStatus").innerText =
+            "Logged in as " + session.user.email;
+        await loadPlantsFromCloud();
+    }
+}
+
+checkLoginSession();
+// Sync Plants to Supabase Cloud
+async function syncPlantsToCloud() {
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        return;
+    }
+
+    let plants = JSON.parse(localStorage.getItem("plants")) || [];
+
+    const { error } = await supabaseClient
+        .from("user_plants")
+        .upsert({
+            user_id: user.id,
+            plants: plants,
+            updated_at: new Date().toISOString()
+        });
+
+    if (error) {
+        console.error("Cloud sync error:", error.message);
+    } else {
+        console.log("Plants synced to cloud successfully!");
+    }
+}
+// Load Plants from Supabase Cloud
+async function loadPlantsFromCloud() {
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("user_plants")
+        .select("plants")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Cloud download error:", error.message);
+        alert("Could not load plants from cloud.");
+        return;
+    }
+
+   if (data) {
+
+    let cloudPlants = JSON.stringify(data.plants);
+    let localPlants = localStorage.getItem("plants") || "[]";
+
+    if (cloudPlants !== localPlants) {
+
+        localStorage.setItem("plants", cloudPlants);
+
+        location.reload();
+        return;
+    }
+
+} else {
+        await syncPlantsToCloud();
+    }
+}
+// Sign Up Function
+async function signUp() {
+
+    const email = document.getElementById("authEmail").value;
+    const password = document.getElementById("authPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Account created! Please check your email for verification.");
+    }
+}
+
+
+// Log In Function
+async function logIn() {
+
+    const email = document.getElementById("authEmail").value;
+    const password = document.getElementById("authPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert(error.message);
+    } else {
+
+        document.getElementById("authStatus").innerText =
+            "Logged in as " + email
+
+        alert("Login successful! 🌱");
+    }
+}
+
+
+// Log Out Function
+async function logOut() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+    } else {
+        document.getElementById("authStatus").innerText =
+            "Please log in to sync your plants.";
+
+        alert("Logged out successfully!");
+    }
+}
+
+
+function showDashboard() {
+    document.querySelector(".dashboard").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showPlants() {
+    document.querySelector(".my-plants").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showAddPlant() {
+    document.getElementById("addPlant").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+document.getElementById("floweringPlant").addEventListener("change", function() {
+
+    if (this.value === "Yes") {
+        document.getElementById("flowerTimeSection").style.display = "block";
+    } else {
+        document.getElementById("flowerTimeSection").style.display = "none";
+    }
+
+});
+    window.savePlant = function () {
+
+        let name = document.getElementById("plantName").value;
+        let type = document.getElementById("plantType").value;
+        let date = document.getElementById("plantDate").value;
+        let lastWatered = document.getElementById("plantDate").value;
+        let water = document.getElementById("waterFrequency").value;
+        let fertilizer = document.getElementById("fertilizerFrequency").value;
+        let flowering = document.getElementById("floweringPlant").value;
+        let flowerTime = "";
+
+if (flowering === "Yes") {
+    flowerTime = document.getElementById("flowerTime").value;
+}
+let flowerStatus = "";
+
+if (flowering === "Yes") {
+    flowerStatus = "🌸 Check your flowers at " + flowerTime;
+} else {
+    flowerStatus = "🌿 Flower checking not required";
+}
+        if (name === "" || type === "" || water === "" || fertilizer === "") {
+            alert("Please fill in all required details!");
+            return;
+        }
+        let today = new Date();
+today.setHours(0, 0, 0, 0);
+      let nextWaterDate = new Date(lastWatered);
+
+while (nextWaterDate < today) {
+    nextWaterDate.setDate(
+        nextWaterDate.getDate() + Number(water)
+    );
+}
+
+let wateringStatus;
+
+if (nextWaterDate.getTime() === today.getTime()) {
+    wateringStatus = "💧 Water your plant today!";
+} else {
+    wateringStatus = "💧 Next watering: " + nextWaterDate.toLocaleDateString();
+}
+       let nextFertilizerDate = new Date(lastWatered);
+
+while (nextFertilizerDate < today) {
+    nextFertilizerDate.setDate(
+        nextFertilizerDate.getDate() + Number(fertilizer)
+    );
+}
+
+let fertilizerStatus;
+
+if (nextFertilizerDate.getTime() === today.getTime()) {
+    fertilizerStatus = "🌿 Fertilizer is due today!";
+} else {
+    fertilizerStatus = "🌿 Next fertilizer: " + nextFertilizerDate.toLocaleDateString();
+}
+        let plant = document.createElement("div");
+
+        plant.className = "card";
+
+        plant.innerHTML = `
+        <h3>🪴 ${name}</h3>
+        <p>Type: ${type}</p>
+        <p>Date Added: ${date}</p>
+        <p>Water Every: ${water} Days</p>
+        <p>${wateringStatus}</p>
+        <button onclick="markWatered(this)">💧 Mark as Watered</button>
+        <p>Fertilizer Every: ${fertilizer} Days</p>
+        <p>${fertilizerStatus}</p>
+        <button onclick="markFertilized(this)">🌿 Mark as Fertilized</button>
+        <p>Flowering Plant: ${flowering}</p>
+        ${flowering === "Yes" ? `<p>Flower Checking Time: ${flowerTime}</p>` : ""}
+        <p>${flowerStatus}</p>
+        <button class="edit-btn" onclick="editPlant(this)">✏️ Edit Plant</button>
+        <button class="delete-btn" onclick="deletePlant(this)">🗑️ Delete Plant</button>
+    `;
+        let savedPlants = JSON.parse(localStorage.getItem("plants")) || [];
+
+        savedPlants.push(plant.innerHTML);
+
+        localStorage.setItem("plants", JSON.stringify(savedPlants));
+        syncPlantsToCloud();
+        document.getElementById("plantList").appendChild(plant);
+        updateReminders();
+        alert("Plant added successfully! 🌱");
+
+    };
+    window.addEventListener("DOMContentLoaded", function () {
+
+        let savedPlants = JSON.parse(localStorage.getItem("plants")) || [];
+
+        savedPlants.forEach(function (plantHTML) {
+
+            let plant = document.createElement("div");
+
+            plant.className = "card";
+
+            plant.innerHTML = plantHTML;
+            let editButton = Array.from(plant.querySelectorAll("button")).find(function(btn) {
+    return btn.textContent.includes("Edit Plant");
+});
+if (editButton) editButton.classList.add("edit-btn");
+if (editButton) {
+    editButton.onclick = function() {
+        window.editPlant(editButton);
+    };
+}
+
+let deleteButton = Array.from(plant.querySelectorAll("button")).find(function(btn) {
+    return btn.textContent.includes("Delete Plant");
+});
+
+if (deleteButton) {
+    deleteButton.classList.add("delete-btn");
+    deleteButton.onclick = function() {
+        window.deletePlant(deleteButton);
+    };
+}
+            let waterButton = plant.querySelector("button");
+
+if (!waterButton) {
+    waterButton = document.createElement("button");
+    waterButton.innerHTML = "💧 Mark as Watered";
+    plant.appendChild(waterButton);
+}
+
+waterButton.onclick = function() {
+    window.markWatered(waterButton);
+};
+let fertilizerButton = Array.from(plant.querySelectorAll("button")).find(function(btn) {
+    return btn.textContent.includes("Fertilized");
+});
+
+if (!fertilizerButton) {
+    fertilizerButton = document.createElement("button");
+    fertilizerButton.innerHTML = "🌿 Mark as Fertilized";
+    plant.appendChild(fertilizerButton);
+}
+
+fertilizerButton.onclick = function() {
+    window.markFertilized(fertilizerButton);
+};
+    
+            document.getElementById("plantList").appendChild(plant);
+            
+
+        });
+         updateDashboard();
+         updateReminders();
+         displayPlantActivity();
+    });
+    window.markWatered = function(button) {
+
+    let plant = button.closest(".card");
+
+    let paragraphs = plant.querySelectorAll("p");
+
+    let waterParagraph = Array.from(paragraphs).find(function(p) {
+        return p.textContent.includes("Next watering") ||
+               p.textContent.includes("Water your plant today") ||
+               p.textContent.includes("Watering overdue");
+    });
+
+    let frequencyParagraph = Array.from(paragraphs).find(function(p) {
+        return p.textContent.includes("Water Every:");
+    });
+
+    let frequencyMatch = frequencyParagraph.textContent.match(/Water Every:\s*(\d+)/);
+
+    let water = Number(frequencyMatch[1]);
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let lastWateredText = "💧 Last watered: " + today.toLocaleDateString();
+    let lastWateredParagraph = plant.querySelector(".last-watered");
+
+if (!lastWateredParagraph) {
+    lastWateredParagraph = document.createElement("p");
+    lastWateredParagraph.className = "last-watered";
+    waterParagraph.after(lastWateredParagraph);
+}
+
+lastWateredParagraph.textContent = lastWateredText;
+    let nextWaterDate = new Date(today);
+
+    nextWaterDate.setDate(nextWaterDate.getDate() + water);
+
+    waterParagraph.textContent = "💧 Next watering: " + nextWaterDate.toLocaleDateString();
+
+    let allPlants = [];
+
+    document.querySelectorAll("#plantList .card").forEach(function(card) {
+        allPlants.push(card.innerHTML);
+    });
+    localStorage.setItem("plants", JSON.stringify(allPlants));
+    syncPlantsToCloud();
+    updateDashboard();
+    updateReminders();
+    savePlantActivity(plant, "Watered 💧");
+    alert("Plant watered successfully! 💧🌱");
+};
+window.markFertilized = function(button) {
+
+    let plant = button.closest(".card");
+
+    let paragraphs = plant.querySelectorAll("p");
+
+    let fertilizerParagraph = Array.from(paragraphs).find(function(p) {
+        return p.textContent.includes("Next fertilizer") ||
+               p.textContent.includes("Fertilizer is due today") ||
+               p.textContent.includes("Fertilizer is overdue");
+    });
+
+    let frequencyParagraph = Array.from(paragraphs).find(function(p) {
+        return p.textContent.includes("Fertilizer Every:");
+    });
+
+    let frequencyMatch = frequencyParagraph.textContent.match(/Fertilizer Every:\s*(\d+)/);
+
+    let fertilizer = Number(frequencyMatch[1]);
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let nextFertilizerDate = new Date(today);
+
+    nextFertilizerDate.setDate(nextFertilizerDate.getDate() + fertilizer);
+
+    fertilizerParagraph.textContent = "🌿 Next fertilizer: " + nextFertilizerDate.toLocaleDateString();
+
+    let lastFertilizedParagraph = plant.querySelector(".last-fertilized");
+
+    if (!lastFertilizedParagraph) {
+        lastFertilizedParagraph = document.createElement("p");
+        lastFertilizedParagraph.className = "last-fertilized";
+        fertilizerParagraph.after(lastFertilizedParagraph);
+    }
+
+    lastFertilizedParagraph.textContent = "🌿 Last fertilized: " + today.toLocaleDateString();
+
+    let allPlants = [];
+
+    document.querySelectorAll("#plantList .card").forEach(function(card) {
+        allPlants.push(card.innerHTML);
+    });
+
+    localStorage.setItem("plants", JSON.stringify(allPlants));
+    syncPlantsToCloud();
+    updateDashboard();
+    updateReminders();
+    savePlantActivity(plant, "Fertilized 🧪");
+    alert("Plant fertilized successfully! 🌿");
+};
+function savePlantActivity(plant, activity) {
+
+    let heading = plant.querySelector("h3");
+    let plantName = heading ? heading.textContent.trim() : "My Plant";
+
+    let activities = JSON.parse(
+        localStorage.getItem("plantActivities") || "[]"
+    );
+
+    let newActivity = {
+        plantName: plantName,
+        activity: activity,
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString(),
+        timestamp: Date.now()
+    };
+
+    activities.unshift(newActivity);
+
+    activities = activities.slice(0, 20);
+
+    localStorage.setItem(
+        "plantActivities",
+        JSON.stringify(activities)
+    );
+    displayPlantActivity();
+}
+function displayPlantActivity() {
+
+    let activities = JSON.parse(
+        localStorage.getItem("plantActivities") || "[]"
+    );
+
+    let activityList = document.getElementById("activityList");
+
+    if (activities.length === 0) {
+        activityList.innerHTML = "<p>No plant activities yet 🌿</p>";
+        return;
+    }
+
+    activityList.innerHTML = "";
+
+    activities.slice(0, 10).forEach(function(item) {
+
+        let activityCard = document.createElement("div");
+
+        activityCard.className = "activity-card";
+
+        activityCard.innerHTML = `
+            <h3>${item.activity}</h3>
+            <p>🪴 ${item.plantName}</p>
+            <p>📅 ${item.date} | ⏰ ${item.time}</p>
+        `;
+
+        activityList.appendChild(activityCard);
+
+    });
+
+}
+function updateDashboard() {
+
+    let plants = document.querySelectorAll("#plantList .card");
+
+    let total = plants.length;
+    let water = 0;
+    let fertilizer = 0;
+    let flowers = 0;
+
+    plants.forEach(function(plant) {
+
+        let paragraphs = plant.querySelectorAll("p");
+
+        paragraphs.forEach(function(p) {
+
+            if (
+                p.textContent.includes("Next watering") ||
+                p.textContent.includes("Water your plant today") ||
+                p.textContent.includes("Watering overdue")
+            ) {
+                let match = p.textContent.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+
+                if (p.textContent.includes("Water your plant today") ||
+                    p.textContent.includes("Watering overdue")) {
+                    water++;
+                } else if (match && new Date(match[1]) <= new Date()) {
+                    water++;
+                }
+            }
+
+            if (
+                p.textContent.includes("Next fertilizer") ||
+                p.textContent.includes("Fertilizer is due today") ||
+                p.textContent.includes("Fertilizer is overdue")
+            ) {
+                let match = p.textContent.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+
+                if (p.textContent.includes("Fertilizer is due today") ||
+                    p.textContent.includes("Fertilizer is overdue")) {
+                    fertilizer++;
+                } else if (match && new Date(match[1]) <= new Date()) {
+                    fertilizer++;
+                }
+            }
+
+            if (p.textContent.includes("Flowering Plant: Yes")) {
+                flowers++;
+            }
+        });
+
+    });
+
+    document.getElementById("totalPlants").textContent = total;
+    document.getElementById("waterToday").textContent = water;
+    document.getElementById("fertilizerDue").textContent = fertilizer;
+    document.getElementById("flowerCare").textContent = flowers;
+    document.getElementById("todaysTasks").textContent = water + fertilizer;
+    updatePlantHealth();
+}
+function updatePlantHealth() {
+
+    let plants = document.querySelectorAll("#plantList .card");
+
+    let healthy = 0;
+    let attention = 0;
+    let overdue = 0;
+    let flowering = 0;
+
+    plants.forEach(function(plant) {
+
+        let text = plant.innerText.toLowerCase();
+
+        if (text.includes("flowering: yes")) {
+            flowering++;
+        }
+
+        if (text.includes("overdue")) {
+            overdue++;
+            attention++;
+        }
+        else if (text.includes("due today")) {
+            attention++;
+        }
+        else {
+            healthy++;
+        }
+
+    });
+
+    document.getElementById("healthyPlants").innerText = healthy;
+    document.getElementById("needAttention").innerText = attention;
+    document.getElementById("overduePlants").innerText = overdue;
+    document.getElementById("floweringPlants").innerText = flowering;
+
+}
+function updateReminders() {
+
+    let plants = document.querySelectorAll("#plantList .card");
+    let reminderList = document.getElementById("reminderList");
+
+    reminderList.innerHTML = "";
+
+    let foundReminder = false;
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+
+    plants.forEach(function(plant) {
+
+        let name = plant.querySelector("h3").textContent;
+        let paragraphs = plant.querySelectorAll("p");
+
+        paragraphs.forEach(function(p) {
+
+            let message = p.textContent;
+            let label = "";
+
+            if (
+                message.includes("Next watering") ||
+                message.includes("Next fertilizer") ||
+                message.includes("Water your plant today") ||
+                message.includes("Watering overdue") ||
+                message.includes("Fertilizer is due today") ||
+                message.includes("Fertilizer is overdue")
+            ) {
+
+                if (message.includes("overdue")) {
+                    label = "Overdue";
+                }
+                else if (
+                    message.includes("due today") ||
+                    message.includes("Water your plant today")
+                ) {
+                    label = "Due Today";
+                }
+                else {
+                    let match = message.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+
+                    if (match) {
+
+                        let dueDate = new Date(
+                            Number(match[3]),
+                            Number(match[1]) - 1,
+                            Number(match[2])
+                        );
+
+                        dueDate.setHours(0, 0, 0, 0);
+
+                        if (dueDate.getTime() < today.getTime()) {
+                            label = "Overdue";
+                        }
+                        else if (dueDate.getTime() === today.getTime()) {
+                            label = "Due Today";
+                        }
+                        else if (dueDate.getTime() === tomorrow.getTime()) {
+                            label = "Due Tomorrow";
+                        }
+                        else {
+                            label = "Upcoming";
+                        }
+                    }
+                }
+
+                let reminder = document.createElement("p");
+                reminder.textContent = name + " - " + message + " ";
+
+                let badge = document.createElement("span");
+                badge.textContent = label;
+                badge.className = "reminder-" + label.toLowerCase().replace(" ", "-");
+
+                reminder.appendChild(badge);
+                reminderList.appendChild(reminder);
+
+                foundReminder = true;
+                sendPlantNotification(name, message, label);
+            }
+
+        });
+
+    });
+
+    if (!foundReminder) {
+        reminderList.innerHTML = "<p>No reminders for today 🌱</p>";
+    }
+}
+function searchPlants() {
+
+    let searchValue = document.getElementById("plantSearch").value.toLowerCase();
+
+    let plants = document.querySelectorAll("#plantList .card");
+
+    plants.forEach(function(plant) {
+
+        let plantName = plant.querySelector("h3").textContent.toLowerCase();
+
+        if (plantName.includes(searchValue)) {
+            plant.style.display = "";
+        } else {
+            plant.style.display = "none";
+        }
+
+    });
+
+}
+// Delete Plant Function
+window.deletePlant = function(button) {
+
+    let confirmDelete = confirm("Are you sure you want to delete this plant?");
+
+    if (confirmDelete) {
+
+        let plant = button.closest(".card");
+
+        plant.remove();
+
+        let allPlants = [];
+
+        document.querySelectorAll("#plantList .card").forEach(function(card) {
+            allPlants.push(card.innerHTML);
+        });
+
+        localStorage.setItem("plants", JSON.stringify(allPlants));
+
+        syncPlantsToCloud();
+
+        updateDashboard();
+        updateReminders();
+
+        alert("Plant deleted successfully! 🌱");
+    }
+};
+function editPlant(button) {
+
+    let plant = button.closest(".card");
+
+    let paragraphs = plant.querySelectorAll("p");
+    let heading = plant.querySelector("h3");
+
+    let currentName = heading.textContent.replace("🪴 ", "");
+    let currentType = paragraphs[0].textContent.replace("Type: ", "");
+    let currentWater = paragraphs[2].textContent.replace("Water Every: ", "").replace(" Days", "");
+    let currentFertilizer = paragraphs[4].textContent.replace("Fertilizer Every: ", "").replace(" Days", "");
+
+    let newName = prompt("Enter plant name:", currentName);
+    if (newName === null || newName.trim() === "") return;
+
+    let newType = prompt("Enter plant type:", currentType);
+    if (newType === null || newType.trim() === "") return;
+
+    let newWater = prompt("Watering frequency in days:", currentWater);
+    if (newWater === null || isNaN(newWater) || Number(newWater) <= 0) return;
+
+    let newFertilizer = prompt("Fertilizer frequency in days:", currentFertilizer);
+    if (newFertilizer === null || isNaN(newFertilizer) || Number(newFertilizer) <= 0) return;
+
+    heading.textContent = "🪴 " + newName;
+    paragraphs[0].textContent = "Type: " + newType;
+    paragraphs[2].textContent = "Water Every: " + newWater + " Days";
+    paragraphs[4].textContent = "Fertilizer Every: " + newFertilizer + " Days";
+
+    let allPlants = [];
+
+    document.querySelectorAll("#plantList .card").forEach(function(card) {
+        allPlants.push(card.innerHTML);
+    });
+
+    localStorage.setItem("plants", JSON.stringify(allPlants));
+    syncPlantsToCloud();
+    updateDashboard();
+    updateReminders();
+
+    alert("Plant details updated! 🌱");
+}
+function backupPlants() {
+
+    let plants = localStorage.getItem("plants") || "[]";
+
+    let file = new Blob([plants], { type: "application/json" });
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "plant-backup.json";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+    alert("Plant backup downloaded successfully! 🌱");
+}
+function restorePlants(event) {
+
+    let file = event.target.files[0];
+
+    if (!file) return;
+
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        try {
+
+            let plants = JSON.parse(e.target.result);
+
+            if (!Array.isArray(plants)) {
+                alert("Invalid backup file!");
+                return;
+            }
+
+            localStorage.setItem("plants", JSON.stringify(plants));
+            syncPlantsToCloud();
+            alert("Plants restored successfully! 🌱");
+
+            location.reload();
+
+        } catch (error) {
+
+            alert("Invalid backup file!");
+
+        }
+
+    };
+
+    reader.readAsText(file);
+}
+function enableNotifications() {
+
+    if (!("Notification" in window)) {
+        alert("Your browser does not support notifications.");
+        return;
+    }
+
+    Notification.requestPermission().then(function(permission) {
+
+        if (permission === "granted") {
+            alert("Notifications enabled successfully! 🌱");
+
+            new Notification("Plant Care 🌿", {
+                body: "Your plant reminders are now enabled!"
+            });
+
+        } else if (permission === "denied") {
+            alert("Notifications are blocked. Please enable them in your browser settings.");
+        } else {
+            alert("Notification permission was not granted.");
+        }
+
+    });
+
+}
+function sendPlantNotification(plantName, message, label) {
+
+    if (Notification.permission !== "granted") {
+        return;
+    }
+
+    if (label !== "Due Today" && label !== "Overdue") {
+        return;
+    }
+
+    let today = new Date().toLocaleDateString();
+
+    let taskType = message.toLowerCase().includes("fertilizer")
+        ? "fertilizer"
+        : "watering";
+
+    let notificationKey = today + "_" + plantName + "_" + taskType;
+
+    let sentNotifications = JSON.parse(
+        localStorage.getItem("sentPlantNotifications") || "[]"
+    );
+
+    if (sentNotifications.includes(notificationKey)) {
+        return;
+    }
+
+    let notification = new Notification("Plant Care 🌱", {
+        body: plantName + " - " + message,
+        icon: "🌱"
+    });
+
+    sentNotifications.push(notificationKey);
+
+    localStorage.setItem(
+        "sentPlantNotifications",
+        JSON.stringify(sentNotifications)
+    );
+
+}
+setInterval(updateReminders, 60000);
+</script>
+<!-- About Section -->
+<div class="about-section" id="about">
+
+    <h2>🌿 About Plant Care</h2>
+
+    <p>
+        Plant Care is a simple and helpful application
+        designed to make plant care easier.
+    </p>
+
+    <p>
+        Keep track of your plants, watering schedules,
+        fertilizer reminders, and flowering activities
+        all in one place.
+    </p>
+
+    <p>
+        Our goal is to help you keep your plants
+        happy, healthy, and growing.
+    </p>
+
+</div>
+<!-- Website Footer -->
+<footer class="footer">
+
+    <h2>🌱 Plant Care</h2>
+
+    <p>Making plant care simple, easy and enjoyable.</p>
+
+    <p>Thank you for growing with us! 💚</p>
+
+    <div class="footer-bottom">
+        © 2026 Plant Care. All Rights Reserved.
+    </div>
+
+</footer>
+</body>
+
+</html>
