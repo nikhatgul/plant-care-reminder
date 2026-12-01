@@ -158,10 +158,10 @@
             <p>Check which plants need water today.</p>
         </div>
 
-        <div class="task">
-            <h3>🧪 Fertilizing</h3>
-            <p>Check which plants need fertilizer today.</p>
-        </div>
+       <div class="task" onclick="showFertilizerTable()" style="cursor:pointer;">
+    <h3>🧪 Fertilizing</h3>
+    <p>Check which plants need fertilizer today.</p>
+</div>
 
         <div class="task">
             <h3>🌸 Flower Care</h3>
@@ -171,6 +171,28 @@
        
 
     </div>
+</div>
+<!-- Fertilization Table -->
+
+<div id="fertilizerTableSection" style="display:none;">
+
+    <h2>🌿 Plants Needing Fertilizer</h2>
+
+    <table id="fertilizerTable">
+        <thead>
+            <tr>
+                <th>Plant Name</th>
+                <th>Fertilization Due</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="fertilizerTableBody">
+        </tbody>
+    </table>
+
+    <button onclick="closeFertilizerTable()">Close</button>
+
 </div>
 <!-- My Plants Section -->
 
@@ -1119,6 +1141,77 @@ function sendPlantNotification(plantName, message, label) {
 
 }
 setInterval(updateReminders, 60000);
+// Show Fertilization Table
+function showFertilizerTable() {
+
+    let tableSection = document.getElementById("fertilizerTableSection");
+    let tableBody = document.getElementById("fertilizerTableBody");
+
+    tableBody.innerHTML = "";
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    document.querySelectorAll("#plantList .card").forEach(function(plant) {
+
+        let paragraphs = plant.querySelectorAll("p");
+
+        let fertilizerParagraph = Array.from(paragraphs).find(function(p) {
+            return p.textContent.includes("Next fertilizer") ||
+                   p.textContent.includes("Fertilizer is due today") ||
+                   p.textContent.includes("Fertilizer is overdue");
+        });
+
+        if (!fertilizerParagraph) return;
+
+        let fertilizerText = fertilizerParagraph.textContent;
+        let dueDate = null;
+
+        if (fertilizerText.includes("overdue")) {
+            dueDate = "Overdue";
+        }
+        else if (fertilizerText.includes("due today")) {
+            dueDate = "Today";
+        }
+        else {
+            let match = fertilizerText.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+
+            if (match) {
+                let parts = match[1].split("/");
+                dueDate = new Date(parts[2], parts[0] - 1, parts[1]);
+                dueDate.setHours(0, 0, 0, 0);
+            }
+        }
+
+        if (dueDate === "Overdue" || dueDate === "Today" ||
+            (dueDate instanceof Date && dueDate <= today)) {
+
+            let plantName = plant.querySelector("h3").textContent;
+
+            let displayDate = dueDate instanceof Date ?
+                dueDate.toLocaleDateString() : dueDate;
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${plantName}</td>
+                <td>${displayDate}</td>
+                <td>Needs fertilizer 🌿</td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+    });
+    
+    tableSection.style.display = "block";
+}
+
+
+// Close Fertilization Table
+function closeFertilizerTable() {
+    document.getElementById("fertilizerTableSection").style.display = "none";
+}
 </script>
 <!-- About Section -->
 <div class="about-section" id="about">
