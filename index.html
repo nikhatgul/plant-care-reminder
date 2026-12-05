@@ -153,21 +153,21 @@
 
     <div class="task-list">
 
-        <div class="task">
-            <h3>💧 Watering</h3>
-            <p>Check which plants need water today.</p>
-        </div>
+       <div class="task" onclick="showWateringTable()" style="cursor:pointer;">
+    <h3>💧 Watering</h3>
+    <p>Check which plants need water today.</p>
+</div>
 
        <div class="task" onclick="showFertilizerTable()" style="cursor:pointer;">
     <h3>🧪 Fertilizing</h3>
     <p>Check which plants need fertilizer today.</p>
 </div>
 
-        <div class="task">
-            <h3>🌸 Flower Care</h3>
-            <p>Check flower plants every morning and remove faded flowers.</p>
-        </div>
-
+        
+<div class="task" onclick="showFlowerCareTable()" style="cursor:pointer;">
+    <h3>🌸 Flower Care</h3>
+    <p>Check the flowering needs of your plants.</p>
+</div>
        
 
     </div>
@@ -192,6 +192,49 @@
     </table>
 
     <button onclick="closeFertilizerTable()">Close</button>
+
+</div>
+
+<!-- Watering Table Section -->
+
+<div id="wateringTableSection" style="display:none;">
+
+    <h2>💧 Plants Needing Water</h2>
+
+    <table id="wateringTable">
+        <thead>
+            <tr>
+                <th>Plant Name</th>
+                <th>Watering Due</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="wateringTableBody">
+        </tbody>
+    </table>
+
+    <button onclick="closeWateringTable()">Close</button>
+
+</div>
+<!-- Flower Care Table Section -->
+<div id="flowerCareTableSection" style="display:none;">
+
+    <h2>🌸 Flowering Plants</h2>
+
+    <table id="flowerCareTable">
+        <thead>
+            <tr>
+                <th>Plant Name</th>
+                <th>Flower Checking Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="flowerCareTableBody"></tbody>
+    </table>
+
+    <button onclick="closeFlowerCareTable()">Close</button>
 
 </div>
 <!-- My Plants Section -->
@@ -351,6 +394,7 @@ async function loadPlantsFromCloud() {
         await syncPlantsToCloud();
     }
 }
+
 // Sign Up Function
 async function signUp() {
 
@@ -359,7 +403,10 @@ async function signUp() {
 
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
-        password: password
+        password: password,
+        options: {
+            emailRedirectTo: "https://nikhatgul.github.io/plant-care-reminder/"
+        }
     });
 
     if (error) {
@@ -368,6 +415,7 @@ async function signUp() {
         alert("Account created! Please check your email for verification.");
     }
 }
+
 
 
 // Log In Function
@@ -1211,6 +1259,130 @@ function showFertilizerTable() {
 // Close Fertilization Table
 function closeFertilizerTable() {
     document.getElementById("fertilizerTableSection").style.display = "none";
+}
+
+// Show Watering Table
+function showWateringTable() {
+
+    let tableSection = document.getElementById("wateringTableSection");
+    let tableBody = document.getElementById("wateringTableBody");
+
+    tableBody.innerHTML = "";
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    document.querySelectorAll("#plantList .card").forEach(function(plant) {
+
+        let paragraphs = plant.querySelectorAll("p");
+
+        let wateringParagraph = Array.from(paragraphs).find(function(p) {
+            return p.textContent.includes("Next watering") ||
+                   p.textContent.includes("Watering is due today") ||
+                   p.textContent.includes("Watering is overdue");
+        });
+
+        if (!wateringParagraph) return;
+
+        let wateringText = wateringParagraph.textContent;
+        let dueDate = null;
+
+        if (wateringText.includes("overdue")) {
+            dueDate = "Overdue";
+        }
+        else if (wateringText.includes("due today")) {
+            dueDate = "Today";
+        }
+        else {
+            let match = wateringText.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+
+            if (match) {
+                let parts = match[1].split("/");
+                dueDate = new Date(parts[2], parts[0] - 1, parts[1]);
+                dueDate.setHours(0, 0, 0, 0);
+            }
+        }
+
+        if (dueDate === "Overdue" || dueDate === "Today" ||
+            (dueDate instanceof Date && dueDate <= today)) {
+
+            let plantName = plant.querySelector("h3").textContent;
+
+            let displayDate = dueDate instanceof Date ?
+                dueDate.toLocaleDateString() : dueDate;
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${plantName}</td>
+                <td>${displayDate}</td>
+                <td>Needs watering 💧</td>
+            `;
+
+            tableBody.appendChild(row);
+        }
+
+    });
+
+    tableSection.style.display = "block";
+}
+
+
+// Close Watering Table
+function closeWateringTable() {
+    document.getElementById("wateringTableSection").style.display = "none";
+}
+// Show Flower Care Table
+function showFlowerCareTable() {
+    let tableSection = document.getElementById("flowerCareTableSection");
+    let tableBody = document.getElementById("flowerCareTableBody");
+
+    tableBody.innerHTML = "";
+
+    document.querySelectorAll("#plantList .card").forEach(function(plant) {
+        let paragraphs = plant.querySelectorAll("p");
+
+        let floweringParagraph = Array.from(paragraphs).find(function(p) {
+            return p.textContent.includes("Flowering Plant: Yes");
+        });
+
+        if (!floweringParagraph) return;
+
+        let timeParagraph = Array.from(paragraphs).find(function(p) {
+            return p.textContent.includes("Flower Checking Time:");
+        });
+
+        let flowerTime = timeParagraph
+            ? timeParagraph.textContent.replace("Flower Checking Time:", "").trim()
+            : "Not specified";
+
+        let plantName = plant.querySelector("h3").textContent;
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${plantName}</td>
+            <td>${flowerTime}</td>
+            <td>Flower care required 🌸</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+
+    if (tableBody.innerHTML === "") {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="3">No flowering plants added yet.</td>
+            </tr>
+        `;
+    }
+
+    tableSection.style.display = "block";
+}
+
+// Close Flower Care Table
+function closeFlowerCareTable() {
+    document.getElementById("flowerCareTableSection").style.display = "none";
 }
 </script>
 <!-- About Section -->
